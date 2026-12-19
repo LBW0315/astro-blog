@@ -1,0 +1,205 @@
+---
+/*
+  記事「NATUR-sagaとの家づくり【外壁編】塗り壁を断念した我が家が、ケイミューの「スラナン」を選んだ理由 ― 家づくり記録⑧」専用の図解
+  光セラのセルフクリーニング（汚れが付着 → 太陽光で分解 → 雨で洗い流す）の3コマ（手描き風）
+
+  - ブンにもらったSVG（hikaricera-mechanism.svg）と同じ絵・文言・順番を、サイトの色と手描き風の線で描き直したもの
+  - 説明の文章は HTML の番号付きリストに書くので、読み上げでも順番がわかる。イラストは飾り扱い
+  - 広い画面では横に3つ、スマホでは縦に積む（文字を小さくしないため）。矢印も向きを変える
+  - 外壁の表面のコーティングと雨水は青磁、太陽は灰桜、汚れはグレー
+  仕組みを説明するための模式図で、実際の外壁の断面や試験の結果ではありません。
+*/
+const fid = 'hikaricera-self-cleaning-sketch';
+
+// 3コマに共通の外壁（上の青磁の線が、表面のコーティング）
+const wall = `
+	<rect class="hsc-wall" x="16" y="112" width="208" height="46" rx="3"/>
+	<path class="hsc-grain" d="M32 128l12 -2M66 143l14 2M98 127l10 3M128 145l14 -3M160 129l12 2M190 144l12 -2"/>
+	<path class="hsc-coat" d="M16 112H224"/>`;
+
+const steps = [
+	{
+		title: '汚れが付着',
+		text: '外壁表面に汚れが付く',
+		art: `${wall}
+			<g class="hsc-dirt">
+				<circle cx="36" cy="101" r="8"/><circle cx="67" cy="103" r="6"/><circle cx="99" cy="99" r="10"/>
+				<circle cx="137" cy="103" r="6"/><circle cx="167" cy="100" r="9"/><circle cx="203" cy="102" r="7"/>
+			</g>`,
+	},
+	{
+		title: '太陽光で分解',
+		text: '光触媒が汚れを分解',
+		art: `${wall}
+			<circle class="hsc-sun" cx="120" cy="38" r="15"/>
+			<path class="hsc-ray" d="M120 8v8M120 60v8M90 38h8M142 38h8M99 17l5 5M136 54l5 5M141 17l-5 5M104 54l-5 5"/>
+			<path class="hsc-ray" d="M66 52v30M66 82l-6 -7M66 82l6 -7M174 52v30M174 82l-6 -7M174 82l6 -7"/>
+			<g class="hsc-dirt">
+				<circle cx="40" cy="104" r="3"/><circle cx="50" cy="101" r="2.5"/><circle cx="92" cy="104" r="3.5"/><circle cx="102" cy="100" r="2.5"/>
+				<circle cx="140" cy="104" r="3.5"/><circle cx="150" cy="101" r="2.5"/><circle cx="196" cy="104" r="3"/><circle cx="206" cy="101" r="2.5"/>
+			</g>`,
+	},
+	{
+		title: '雨で洗い流す',
+		text: '雨水が汚れを流す',
+		art: `${wall}
+			<path class="hsc-rain" d="M48 14l-9 20M70 32l-9 20M92 14l-9 20M114 32l-9 20M136 14l-9 20M158 32l-9 20M180 14l-9 20M202 32l-9 20"/>
+			<path class="hsc-water" d="M18 102Q52 92 92 101T166 100Q232 92 232 118V146M232 146l-6 -8M232 146l6 -8"/>
+			<g class="hsc-dirt"><circle cx="122" cy="94" r="3.5"/><circle cx="178" cy="90" r="3"/><circle cx="216" cy="92" r="3.5"/></g>`,
+	},
+];
+---
+
+<figure class="hsc">
+	<svg class="hsc__defs" width="0" height="0" aria-hidden="true">
+		<filter id={fid} x="-5%" y="-5%" width="110%" height="110%">
+			<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="18"></feTurbulence>
+			<feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap>
+		</filter>
+	</svg>
+	<ol class="hsc__steps" aria-label="光セラのセルフクリーニングの仕組み">
+		{
+			steps.map((s, i) => (
+				<li class="hsc__step">
+					<svg viewBox="0 0 240 170" aria-hidden="true">
+						<g filter={`url(#${fid})`}>
+							<Fragment set:html={s.art} />
+						</g>
+					</svg>
+					<p class="hsc__title">
+						<span class="hsc__num" aria-hidden="true">{i + 1}</span>
+						{s.title}
+					</p>
+					<p class="hsc__text">{s.text}</p>
+				</li>
+			))
+		}
+	</ol>
+	<figcaption>光セラのセルフクリーニングのイメージ（実際の外壁の断面や、試験の結果を示したものではありません）</figcaption>
+</figure>
+
+<style>
+	.hsc__defs {
+		position: absolute;
+		width: 0;
+		height: 0;
+	}
+	.hsc__steps {
+		display: grid;
+		gap: 2.5rem;
+		max-width: 19rem;
+		margin: 0 auto;
+		padding: 0;
+		list-style: none;
+	}
+	.hsc__step {
+		position: relative;
+		margin: 0;
+		padding: var(--sp-3);
+		border: 1px solid var(--c-line);
+		border-radius: 12px;
+		background: var(--c-surface-raised);
+		text-align: center;
+	}
+	.hsc__step svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	/* コマの間の矢印（スマホでは下向き、広い画面では右向き） */
+	.hsc__step:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		bottom: -1.45rem;
+		left: 50%;
+		width: 0.7rem;
+		height: 0.7rem;
+		border: solid var(--c-line-strong);
+		border-width: 0 2.5px 2.5px 0;
+		transform: translateX(-50%) rotate(45deg);
+	}
+	.hsc__title {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--sp-2);
+		margin: var(--sp-2) 0 0;
+		color: var(--c-heading);
+		font-family: var(--font-heading);
+		font-weight: 700;
+		line-height: 1.5;
+	}
+	.hsc__num {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: var(--radius-pill);
+		background: var(--c-accent);
+		color: var(--c-on-accent);
+		font-size: var(--fs-xs);
+	}
+	.hsc__text {
+		margin: var(--sp-1) 0 0;
+		color: var(--c-text-sub);
+		font-size: var(--fs-sm);
+		line-height: 1.6;
+	}
+	@media (min-width: 44rem) {
+		.hsc__steps {
+			grid-template-columns: repeat(3, 1fr);
+			gap: 1.75rem;
+			max-width: none;
+		}
+		.hsc__step:not(:last-child)::after {
+			top: 50%;
+			bottom: auto;
+			left: auto;
+			right: -1.05rem;
+			transform: translateY(-50%) rotate(-45deg);
+		}
+	}
+	/* set:html で入れた絵にも効かせる */
+	.hsc :global(.hsc-wall) {
+		fill: var(--c-surface);
+		stroke: var(--c-line-strong);
+		stroke-width: 2;
+	}
+	.hsc :global(.hsc-grain) {
+		fill: none;
+		stroke: var(--c-line-strong);
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		opacity: 0.7;
+	}
+	.hsc :global(.hsc-coat) {
+		fill: none;
+		stroke: var(--c-accent);
+		stroke-width: 5;
+		stroke-linecap: round;
+	}
+	.hsc :global(.hsc-dirt) {
+		fill: var(--c-text-faint);
+	}
+	.hsc :global(.hsc-sun) {
+		fill: var(--c-accent2-wash);
+		stroke: var(--c-accent2);
+		stroke-width: 2.6;
+	}
+	.hsc :global(.hsc-ray) {
+		fill: none;
+		stroke: var(--c-accent2);
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.hsc :global(.hsc-rain),
+	.hsc :global(.hsc-water) {
+		fill: none;
+		stroke: var(--c-accent);
+		stroke-width: 2.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+</style>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="1280" height="720">
+  <!--
+    記事「NATUR-sagaとの家づくり【外壁編】塗り壁を断念した我が家が、ケイミューの「スラナン」を選んだ理由 ― 家づくり記録⑧」のカード用の絵（自作）
+    左に、左官のコテで塗った塗り壁の見本。灰桜の矢印の先に、サイディングの継ぎ目が入った青磁の外壁の平屋。
+    「塗り壁からサイディングに決めた」という絵。方眼ノートの上に、サイトのライトテーマと同じ色で、図解と同じ手描き風の線で描いています。
+    家の形は、実際の我が家のものではありません。
+  -->
+  <defs>
+    <filter id="s" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="15"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="#f2eee9"/>
+  <path d="M32 0V360M64 0V360M96 0V360M128 0V360M160 0V360M192 0V360M224 0V360M256 0V360M288 0V360M320 0V360M352 0V360M384 0V360M416 0V360M448 0V360M480 0V360M512 0V360M544 0V360M576 0V360M608 0V360M0 20H640M0 52H640M0 84H640M0 116H640M0 148H640M0 180H640M0 212H640M0 244H640M0 276H640M0 308H640M0 340H640" fill="none" stroke="#e3dcd4" stroke-width="1" opacity="0.7"/>
+  <g filter="url(#s)" fill="none" stroke="#5e564f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 塗り壁の見本（コテの跡） -->
+    <rect x="44" y="84" width="156" height="196" rx="6" fill="#fffdfb"/>
+    <path d="M62 116q30 -16 62 -2M62 226q14 -8 30 -2M62 254q26 -14 56 -4M150 104q18 -6 34 2" stroke="#93877a" stroke-width="3.5"/>
+    <!-- 左官のコテ -->
+    <g transform="translate(126 186) rotate(42)">
+      <path d="M-84 0L0 -42Q8 0 0 42Z" fill="#e3dcd4"/>
+      <path d="M4 0H30" stroke-width="6"/>
+      <rect x="30" y="-12" width="66" height="24" rx="12" fill="#93877a"/>
+    </g>
+    <!-- 矢印 -->
+    <path d="M222 190H272M272 190l-14 -13M272 190l-14 13" stroke="#7e4548" stroke-width="5.5"/>
+    <!-- サイディングの平屋 -->
+    <path d="M296 296H612" stroke="#c9bfb4" stroke-width="4"/>
+    <rect x="322" y="160" width="264" height="134" fill="#e6f0ee" stroke="#2a6058"/>
+    <path d="M322 205H586M322 250H586M410 160V205M498 205V250M410 250V294" stroke="#2a6058" stroke-width="3.5"/>
+    <path d="M338 184l16 -3M374 176l14 3M432 184l16 -3M336 230l16 3M372 226l14 -3M340 274l16 -3M376 280l14 2M520 230l14 3M554 224l14 -3" stroke="#2a6058" stroke-width="3" opacity="0.55"/>
+    <!-- 屋根 -->
+    <path d="M298 162L370 98H538L610 162Z" fill="#fffdfb"/>
+    <!-- 窓と玄関 -->
+    <rect x="428" y="200" width="52" height="46" rx="2" fill="#fffdfb"/><path d="M454 200V246" stroke-width="3"/>
+    <rect x="512" y="212" width="46" height="82" rx="2" fill="#fffdfb"/><path d="M548 252v10" stroke-width="3.5"/>
+  </g>
+</svg>

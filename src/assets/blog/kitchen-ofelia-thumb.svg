@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="1280" height="720">
+  <!--
+    記事「NATUR-sagaとの家づくり【キッチン編】妻が憧れたアイランドキッチン。決め手はリビング側の収納だった、タカラスタンダードの「オフェリア」 ― 家づくり記録⑨」のカード用の絵（自作）
+    リビング側から見たアイランドキッチン。青磁の天板に水栓、手前の収納にファイル・救急箱・文房具。
+    方眼ノートの上に、サイトのライトテーマと同じ色で、図解と同じ手描き風の線で描いています。
+    形は、実際の我が家のキッチンのものではありません。
+  -->
+  <defs>
+    <filter id="s" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="6"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="#f2eee9"/>
+  <path d="M32 0V360M64 0V360M96 0V360M128 0V360M160 0V360M192 0V360M224 0V360M256 0V360M288 0V360M320 0V360M352 0V360M384 0V360M416 0V360M448 0V360M480 0V360M512 0V360M544 0V360M576 0V360M608 0V360M0 20H640M0 52H640M0 84H640M0 116H640M0 148H640M0 180H640M0 212H640M0 244H640M0 276H640M0 308H640M0 340H640" fill="none" stroke="#e3dcd4" stroke-width="1" opacity="0.7"/>
+  <g filter="url(#s)" fill="none" stroke="#5e564f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 312H600" stroke="#c9bfb4" stroke-width="4"/>
+    <!-- 水栓と水 -->
+    <path d="M408 124V76Q408 46 436 46Q464 46 464 74V82" stroke-width="16"/>
+    <path d="M408 122V76Q408 46 436 46Q464 46 464 74V80" stroke="#fffdfb" stroke-width="7"/>
+    <path d="M464 94v24" stroke="#2a6058"/>
+    <!-- 本体と天板 -->
+    <rect x="96" y="146" width="448" height="164" rx="4" fill="#fffdfb"/>
+    <rect x="72" y="124" width="496" height="26" rx="6" fill="#2a6058" stroke="#2a6058"/>
+    <!-- リビング側の収納 -->
+    <rect x="116" y="168" width="408" height="124" rx="4" fill="#e6f0ee"/>
+    <path d="M252 168v124M388 168v124"/>
+    <!-- ファイル -->
+    <g fill="#fffdfb" stroke-width="3.5"><rect x="132" y="194" width="26" height="96" rx="3"/><rect x="158" y="194" width="26" height="96" rx="3" fill="#f6eaea"/><rect x="184" y="194" width="26" height="96" rx="3"/><path d="M140 212h10M166 212h10M192 212h10"/></g>
+    <!-- 救急箱 -->
+    <path d="M304 226v-14h32v14" stroke-width="3.5"/>
+    <rect x="272" y="226" width="96" height="64" rx="7" fill="#fffdfb"/>
+    <path d="M320 242v32M304 258h32" stroke="#7e4548" stroke-width="8"/>
+    <!-- 文房具 -->
+    <path d="M436 244L428 200M456 244V192M474 244L484 204" stroke-width="7"/>
+    <path d="M426 242h60l-6 48h-48Z" fill="#fffdfb"/>
+  </g>
+</svg>

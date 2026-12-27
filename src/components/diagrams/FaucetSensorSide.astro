@@ -1,0 +1,161 @@
+---
+/*
+  記事「NATUR-sagaとの家づくり【キッチン編】妻が憧れたアイランドキッチン。決め手はリビング側の収納だった、タカラスタンダードの「オフェリア」 ― 家づくり記録⑨」専用の図解
+  タッチレス水栓を正面から見た絵。センサーが上にある場合と側面にある場合で、手の水滴が落ちる場所を比べる（手描き風）
+
+  - 説明の文章は HTML に書く。イラストは飾り扱い
+  - 青磁は「我が家の水栓」と水、灰桜の丸はセンサー
+  仕組みを説明するための模式図で、実際の製品の形ではありません。
+*/
+const fid = 'FaucetSensorSide';
+
+const panels = [
+	{
+		title: 'センサーが上にある場合',
+		text: '手の水滴が、水栓の上に落ちやすい',
+		good: false,
+		art: `
+			<path d="M20 176H70Q74 206 96 206H204Q226 206 230 176H280"/>
+			<rect class="fss-tap" x="134" y="76" width="32" height="100" rx="14"/>
+			<rect class="fss-tap" x="126" y="168" width="48" height="10" rx="4"/>
+			<rect class="fss-tap" x="138" y="100" width="24" height="30" rx="5"/>
+			<path class="fss-water" d="M142 132Q146 164 141 199M150 134V196M158 132Q154 164 159 199"/>
+			<circle class="fss-sensor" cx="150" cy="86" r="5"/>
+			<g transform="translate(100 26)"><path class="fss-hand-line" d="M4 0H34M34 -6L48 -13M44 -10L82 -15M46 -3L90 -5M46 5L88 6M44 12L78 16M26 10L46 27"/><path class="fss-hand-palm" d="M30 -8H42V8H30Z"/><path class="fss-hand-skin" d="M4 0H34M34 -6L48 -13M44 -10L82 -15M46 -3L90 -5M46 5L88 6M44 12L78 16M26 10L46 27"/><path class="fss-hand-skin fss-hand-skin--palm" d="M30 -8H42V8H30Z"/></g>
+			<path class="fss-drop" d="M136 54q-6 9 0 12q6 -3 0 -12Z"/><path class="fss-drop" d="M156 56q-6 9 0 12q6 -3 0 -12Z"/>
+		`,
+	},
+	{
+		title: 'センサーが側面にある場合',
+		text: '手は水栓の横へ。水滴が本体に落ちにくい',
+		good: true,
+		art: `
+			<path d="M20 176H70Q74 206 96 206H204Q226 206 230 176H280"/>
+			<rect class="fss-tap" x="134" y="76" width="32" height="100" rx="14"/>
+			<rect class="fss-tap" x="126" y="168" width="48" height="10" rx="4"/>
+			<rect class="fss-tap" x="138" y="100" width="24" height="30" rx="5"/>
+			<path class="fss-water" d="M142 132Q146 164 141 199M150 134V196M158 132Q154 164 159 199"/>
+			<circle class="fss-sensor" cx="166" cy="116" r="5"/>
+			<g transform="translate(280 112) scale(-1 1)"><path class="fss-hand-line" d="M4 0H34M34 -6L48 -13M44 -10L82 -15M46 -3L90 -5M46 5L88 6M44 12L78 16M26 10L46 27"/><path class="fss-hand-palm" d="M30 -8H42V8H30Z"/><path class="fss-hand-skin" d="M4 0H34M34 -6L48 -13M44 -10L82 -15M46 -3L90 -5M46 5L88 6M44 12L78 16M26 10L46 27"/><path class="fss-hand-skin fss-hand-skin--palm" d="M30 -8H42V8H30Z"/></g>
+			<path class="fss-drop" d="M222 146q-6 9 0 12q6 -3 0 -12Z"/><path class="fss-drop" d="M242 142q-6 9 0 12q6 -3 0 -12Z"/>
+		`,
+	},
+];
+---
+
+<figure class="fss">
+	<svg class="fss__defs" width="0" height="0" aria-hidden="true">
+		<filter id={fid} x="-5%" y="-5%" width="110%" height="110%">
+			<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="23"></feTurbulence>
+			<feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap>
+		</filter>
+	</svg>
+	<ul class="fss__panels" aria-label="センサーの位置による、水滴の落ち方の比較">
+		{
+			panels.map((s) => (
+				<li class:list={['fss__panel', s.good && 'fss__panel--good']}>
+					<p class="fss__title">{s.title}</p>
+					<svg viewBox="0 0 300 215" aria-hidden="true">
+						<g filter={`url(#${fid})`}>
+							<Fragment set:html={s.art} />
+						</g>
+					</svg>
+					<p class="fss__text">{s.text}</p>
+				</li>
+			))
+		}
+	</ul>
+	<figcaption>センサーの位置と水滴のイメージ（実際の製品の形ではありません）</figcaption>
+</figure>
+
+<style>
+	.fss__defs {
+		position: absolute;
+		width: 0;
+		height: 0;
+	}
+	.fss__panels {
+		display: grid;
+		gap: var(--sp-4);
+		max-width: 21rem;
+		margin: 0 auto;
+		padding: 0;
+		list-style: none;
+	}
+	.fss__panel {
+		margin: 0;
+		padding: var(--sp-3);
+		border: 1px solid var(--c-line);
+		border-radius: 12px;
+		background: var(--c-surface-raised);
+		text-align: center;
+	}
+	.fss__panel--good {
+		border: 2px solid var(--c-accent);
+	}
+	.fss__panel svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.fss__title {
+		margin: 0 0 var(--sp-2);
+		color: var(--c-heading);
+		font-family: var(--font-heading);
+		font-weight: 700;
+		line-height: 1.5;
+	}
+	.fss__text {
+		margin: var(--sp-2) 0 0;
+		color: var(--c-text-sub);
+		font-size: var(--fs-sm);
+		line-height: 1.6;
+	}
+	@media (min-width: 44rem) {
+		.fss__panels {
+			grid-template-columns: repeat(2, 1fr);
+			max-width: none;
+		}
+	}
+	/* set:html で入れた絵にも効かせる */
+	.fss :global(svg g) {
+		fill: none;
+		stroke: var(--c-line-strong);
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.fss :global(.fss-tap) {
+		fill: var(--c-surface);
+	}
+	.fss__panel--good :global(.fss-tap) {
+		fill: var(--c-accent-wash);
+		stroke: var(--c-accent);
+	}
+	.fss :global(.fss-water) {
+		stroke: var(--c-accent);
+	}
+	.fss :global(.fss-drop) {
+		fill: var(--c-accent);
+		stroke: none;
+	}
+	/* 手は、太い線の上に細い線を重ねて、輪郭だけを残す */
+	.fss :global(.fss-hand-line) {
+		stroke-width: 12;
+	}
+	.fss :global(.fss-hand-palm) {
+		stroke-width: 20;
+	}
+	.fss :global(.fss-hand-skin) {
+		stroke: var(--c-surface-raised);
+		stroke-width: 7.5;
+	}
+	.fss :global(.fss-hand-skin--palm) {
+		fill: var(--c-surface-raised);
+		stroke-width: 15.5;
+	}
+	.fss :global(.fss-sensor) {
+		fill: var(--c-accent2);
+		stroke: none;
+	}
+</style>

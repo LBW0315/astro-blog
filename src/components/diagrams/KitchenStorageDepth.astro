@@ -1,0 +1,134 @@
+---
+/*
+  記事「NATUR-sagaとの家づくり【キッチン編】妻が憧れたアイランドキッチン。決め手はリビング側の収納だった、タカラスタンダードの「オフェリア」 ― 家づくり記録⑨」専用の図解
+  リビング側の収納を横から見た断面。奥行きが浅いとA4ファイルがはみ出し、深いと収まる（手描き風）
+
+  - 説明の文章は HTML に書く。イラストは飾り扱い
+  - 青磁は「選んだ方」、灰桜は「はみ出す部分」
+  - 浅い方は約12cm、深い方は約30cm、ファイルは約23cmのつもりで描いた模式図。
+    深い方の寸法は、我が家のキッチンの実寸ではありません（実寸は未確認）
+*/
+const fid = 'KitchenStorageDepth';
+
+const panels = [
+	{
+		title: '奥行きが浅い収納',
+		text: '向きによっては、A4ファイルがはみ出す',
+		good: false,
+		art: `
+			<path d="M20 196H280"/>
+			<path class="ksd-box" d="M120 20H60V190H120V180H70V30H120Z"/>
+			<g class="ksd-file"><rect x="73" y="42" width="114" height="136" rx="4"/><path d="M175 42V178M88 66H150M88 82H136"/></g>
+			<path class="ksd-over" d="M122 30V178" stroke-dasharray="2 7"/>
+			<path class="ksd-over" d="M126 24H190M190 24l-9 -6M190 24l-9 6"/>
+		`,
+	},
+	{
+		title: '奥行きのある収納',
+		text: 'A4ファイルも、そのまま収まる',
+		good: true,
+		art: `
+			<path d="M20 196H280"/>
+			<path class="ksd-box ksd-box--good" d="M210 20H60V190H210V180H70V30H210Z"/>
+			<g class="ksd-file"><rect x="73" y="42" width="114" height="136" rx="4"/><path d="M175 42V178M88 66H150M88 82H136"/></g>
+		`,
+	},
+];
+---
+
+<figure class="ksd">
+	<svg class="ksd__defs" width="0" height="0" aria-hidden="true">
+		<filter id={fid} x="-5%" y="-5%" width="110%" height="110%">
+			<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="21"></feTurbulence>
+			<feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap>
+		</filter>
+	</svg>
+	<ul class="ksd__panels" aria-label="収納の奥行きと、A4ファイルの収まり方の比較">
+		{
+			panels.map((s) => (
+				<li class:list={['ksd__panel', s.good && 'ksd__panel--good']}>
+					<p class="ksd__title">{s.title}</p>
+					<svg viewBox="0 0 300 210" aria-hidden="true">
+						<g filter={`url(#${fid})`}>
+							<Fragment set:html={s.art} />
+						</g>
+					</svg>
+					<p class="ksd__text">{s.text}</p>
+				</li>
+			))
+		}
+	</ul>
+	<figcaption>リビング側の収納を横から見たイメージ（実際の製品の寸法ではありません）</figcaption>
+</figure>
+
+<style>
+	.ksd__defs {
+		position: absolute;
+		width: 0;
+		height: 0;
+	}
+	.ksd__panels {
+		display: grid;
+		gap: var(--sp-4);
+		max-width: 21rem;
+		margin: 0 auto;
+		padding: 0;
+		list-style: none;
+	}
+	.ksd__panel {
+		margin: 0;
+		padding: var(--sp-3);
+		border: 1px solid var(--c-line);
+		border-radius: 12px;
+		background: var(--c-surface-raised);
+		text-align: center;
+	}
+	.ksd__panel--good {
+		border: 2px solid var(--c-accent);
+	}
+	.ksd__panel svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.ksd__title {
+		margin: 0 0 var(--sp-2);
+		color: var(--c-heading);
+		font-family: var(--font-heading);
+		font-weight: 700;
+		line-height: 1.5;
+	}
+	.ksd__text {
+		margin: var(--sp-2) 0 0;
+		color: var(--c-text-sub);
+		font-size: var(--fs-sm);
+		line-height: 1.6;
+	}
+	@media (min-width: 44rem) {
+		.ksd__panels {
+			grid-template-columns: repeat(2, 1fr);
+			max-width: none;
+		}
+	}
+	/* set:html で入れた絵にも効かせる */
+	.ksd :global(svg g) {
+		fill: none;
+		stroke: var(--c-line-strong);
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.ksd :global(.ksd-box) {
+		fill: var(--c-surface);
+	}
+	.ksd :global(.ksd-box--good) {
+		fill: var(--c-accent-wash);
+		stroke: var(--c-accent);
+	}
+	.ksd :global(.ksd-file rect) {
+		fill: var(--c-surface-raised);
+	}
+	.ksd :global(.ksd-over) {
+		stroke: var(--c-accent2);
+	}
+</style>

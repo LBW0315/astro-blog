@@ -37,6 +37,12 @@ export const categories = [
 		description: '新築の平屋づくりで、迷ったこと、調べたこと、決めた理由の記録。',
 	},
 	{
+		slug: 'cooking',
+		label: 'ステンレス調理',
+		icon: 'pan',
+		description: 'ステンレスのフライパンで作った料理と、火力・時間の記録。',
+	},
+	{
 		slug: 'thinking',
 		label: '考え方',
 		icon: 'lightbulb',

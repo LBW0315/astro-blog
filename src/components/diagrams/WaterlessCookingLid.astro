@@ -1,0 +1,111 @@
+---
+/*
+  記事「一生もののフライパンを求めて。私がキッチンクラフトのLスキレットを選んだ理由」専用の図解
+  無水調理のしくみ。食材の水分が蒸気になり、ふたで水滴に戻って落ちる（手描き風）
+
+  - 説明の文章は HTML の番号付きリストに書く。絵の中は番号だけ
+  - 灰桜は「動き」（のぼる蒸気）、青磁は「水滴」
+  - 一般的なしくみの模式図で、特定の製品の構造ではありません
+*/
+const fid = 'WaterlessCookingLid';
+const steps = ['食材の水分が、蒸気になってのぼる', '蓋の内側で冷えて、水滴に戻る', '水滴が落ちて、また食材を蒸らす'];
+---
+
+<figure class="wcl">
+	<div class="wcl__box">
+		<svg viewBox="0 0 320 220" aria-hidden="true">
+			<filter id={fid} x="-5%" y="-5%" width="110%" height="110%">
+				<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="8"></feTurbulence>
+				<feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap>
+			</filter>
+			<g class="wcl__art" filter={`url(#${fid})`}>
+				<!-- ふたと本体（断面） -->
+				<path d="M36 88Q60 34 160 32Q260 34 284 88" stroke-width="4"></path>
+				<path d="M144 32V20H176V32"></path>
+				<path d="M36 92V176Q36 202 62 202H258Q284 202 284 176V92" stroke-width="4"></path>
+				<!-- 食材 -->
+				<g class="wcl__food">
+					<circle cx="104" cy="180" r="19"></circle>
+					<rect x="130" y="164" width="44" height="35" rx="8"></rect>
+					<circle cx="200" cy="181" r="18"></circle>
+					<rect x="224" y="170" width="34" height="29" rx="7"></rect>
+				</g>
+				<!-- のぼる蒸気 -->
+				<path class="wcl__steam" d="M88 150c-9 -12 9 -20 0 -34s6 -16 2 -24M90 92l-8 8M90 92l8 7"></path>
+				<path class="wcl__steam" d="M128 150c-9 -12 9 -20 0 -34s6 -20 2 -30M130 86l-8 8M130 86l8 7"></path>
+				<!-- 水滴 -->
+				<g class="wcl__drop">
+					<path d="M180 50q-7 10 0 13q7 -3 0 -13ZM206 54q-7 10 0 13q7 -3 0 -13ZM232 62q-7 10 0 13q7 -3 0 -13Z"></path>
+					<path d="M192 92V146M192 146l-7 -8M192 146l7 -8M236 98V152M236 152l-7 -8M236 152l7 -8"></path>
+				</g>
+			</g>
+			<g class="wcl__num">
+				<circle cx="62" cy="122" r="13"></circle><text x="62" y="128">1</text>
+				<circle cx="256" cy="26" r="13"></circle><text x="256" y="32">2</text>
+				<circle cx="214" cy="120" r="13"></circle><text x="214" y="126">3</text>
+			</g>
+		</svg>
+		<ol class="wcl__steps">
+			{steps.map((t) => <li>{t}</li>)}
+		</ol>
+	</div>
+	<figcaption>無水調理の一般的なしくみ（断面のイメージ）</figcaption>
+</figure>
+
+<style>
+	.wcl__box {
+		display: grid;
+		gap: var(--sp-3);
+		align-items: center;
+		padding: var(--sp-4);
+		border: 1px solid var(--c-line);
+		border-radius: 12px;
+		background: var(--c-surface-raised);
+	}
+	.wcl svg {
+		display: block;
+		width: 100%;
+		max-width: 22rem;
+		height: auto;
+		margin: 0 auto;
+	}
+	.wcl__art {
+		fill: none;
+		stroke: var(--c-line-strong);
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.wcl__food {
+		fill: var(--c-surface);
+	}
+	.wcl__steam {
+		stroke: var(--c-accent2);
+	}
+	.wcl__drop {
+		fill: var(--c-accent-wash);
+		stroke: var(--c-accent);
+	}
+	.wcl__num circle {
+		fill: var(--c-surface-raised);
+		stroke: var(--c-line-strong);
+		stroke-width: 1.5;
+	}
+	.wcl__num text {
+		fill: var(--c-heading);
+		font-family: var(--font-heading);
+		font-size: 17px;
+		font-weight: 700;
+		text-anchor: middle;
+	}
+	.wcl__steps {
+		margin: 0;
+		padding-left: 1.6em;
+		line-height: 1.7;
+	}
+	@media (min-width: 44rem) {
+		.wcl__box {
+			grid-template-columns: 1.1fr 1fr;
+		}
+	}
+</style>

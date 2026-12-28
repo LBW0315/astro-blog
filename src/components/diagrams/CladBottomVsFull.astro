@@ -1,0 +1,125 @@
+---
+/*
+  記事「一生もののフライパンを求めて。私がキッチンクラフトのLスキレットを選んだ理由」専用の図解
+  底面多層構造と全面多層構造を、縦に切った断面で比べる（手描き風）
+
+  - 説明の文章は HTML に書く。イラストは飾り扱い
+  - 青磁は「金属を重ねた部分」。重ねる範囲の違いだけを見せる
+  - 層の数や厚みは模式的なもので、特定の製品の寸法ではありません
+*/
+const fid = 'CladBottomVsFull';
+
+const panels = [
+	{
+		title: '底面多層構造',
+		text: '金属を重ねているのは、底の部分だけ',
+		good: false,
+		art: `
+			<path d="M50 36V112Q50 134 72 134H228Q250 134 250 112V36" stroke-width="5"/>
+			<rect class="cbf-clad" x="66" y="140" width="168" height="24" rx="5"/>
+			<path class="cbf-line" d="M72 148H228M72 156H228"/>
+		`,
+	},
+	{
+		title: '全面多層構造',
+		text: '底から側面まで、まるごと重ねている',
+		good: true,
+		art: `
+			<path class="cbf-clad" d="M38 36V126Q38 164 76 164H224Q262 164 262 126V36H238V120Q238 140 218 140H82Q62 140 62 120V36Z"/>
+			<path class="cbf-line" d="M46 40V126Q46 156 76 156H224Q254 156 254 126V40M54 40V124Q54 148 78 148H222Q246 148 246 124V40"/>
+		`,
+	},
+];
+---
+
+<figure class="cbf">
+	<svg class="cbf__defs" width="0" height="0" aria-hidden="true">
+		<filter id={fid} x="-5%" y="-5%" width="110%" height="110%">
+			<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="14"></feTurbulence>
+			<feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap>
+		</filter>
+	</svg>
+	<ul class="cbf__panels" aria-label="底面多層構造と全面多層構造の断面の比較">
+		{
+			panels.map((s) => (
+				<li class:list={['cbf__panel', s.good && 'cbf__panel--good']}>
+					<p class="cbf__title">{s.title}</p>
+					<svg viewBox="0 0 300 190" aria-hidden="true">
+						<g filter={`url(#${fid})`}>
+							<Fragment set:html={s.art} />
+						</g>
+					</svg>
+					<p class="cbf__text">{s.text}</p>
+				</li>
+			))
+		}
+	</ul>
+	<figcaption>縦に切った断面のイメージ。緑の部分が、金属を重ねたところ（実際の層の数や厚みとは異なります）</figcaption>
+</figure>
+
+<style>
+	.cbf__defs {
+		position: absolute;
+		width: 0;
+		height: 0;
+	}
+	.cbf__panels {
+		display: grid;
+		gap: var(--sp-4);
+		max-width: 21rem;
+		margin: 0 auto;
+		padding: 0;
+		list-style: none;
+	}
+	.cbf__panel {
+		margin: 0;
+		padding: var(--sp-3);
+		border: 1px solid var(--c-line);
+		border-radius: 12px;
+		background: var(--c-surface-raised);
+		text-align: center;
+	}
+	.cbf__panel--good {
+		border: 2px solid var(--c-accent);
+	}
+	.cbf__panel svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.cbf__title {
+		margin: 0 0 var(--sp-2);
+		color: var(--c-heading);
+		font-family: var(--font-heading);
+		font-weight: 700;
+		line-height: 1.5;
+	}
+	.cbf__text {
+		margin: var(--sp-2) 0 0;
+		color: var(--c-text-sub);
+		font-size: var(--fs-sm);
+		line-height: 1.6;
+	}
+	@media (min-width: 44rem) {
+		.cbf__panels {
+			grid-template-columns: repeat(2, 1fr);
+			max-width: none;
+		}
+	}
+	/* set:html で入れた絵にも効かせる */
+	.cbf :global(svg g) {
+		fill: none;
+		stroke: var(--c-line-strong);
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.cbf :global(.cbf-clad) {
+		fill: var(--c-accent-wash);
+		stroke: var(--c-accent);
+	}
+	.cbf :global(.cbf-line) {
+		stroke: var(--c-accent);
+		stroke-width: 1.8;
+	}
+</style>

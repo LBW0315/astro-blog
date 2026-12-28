@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="1280" height="720">
+  <!--
+    記事「一生もののフライパンを求めて。私がキッチンクラフトのLスキレットを選んだ理由」の本文用の絵。あとで写真に差し替える予定（自作）
+    フライパンを上から見たところ。焼き目のついたハンバーグ2つと、フライ返し。
+    方眼ノートの上に、サイトのライトテーマと同じ色で、図解と同じ手描き風の線で描いています。
+  -->
+  <defs>
+    <filter id="s" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="18"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="#f2eee9"/>
+  <path d="M32 0V360M64 0V360M96 0V360M128 0V360M160 0V360M192 0V360M224 0V360M256 0V360M288 0V360M320 0V360M352 0V360M384 0V360M416 0V360M448 0V360M480 0V360M512 0V360M544 0V360M576 0V360M608 0V360M0 20H640M0 52H640M0 84H640M0 116H640M0 148H640M0 180H640M0 212H640M0 244H640M0 276H640M0 308H640M0 340H640" fill="none" stroke="#e3dcd4" stroke-width="1" opacity="0.7"/>
+  <g filter="url(#s)" fill="none" stroke="#5e564f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- フライパン -->
+    <path d="M22 158H72V202H22Q12 202 12 190V170Q12 158 22 158Z" fill="#5e564f"/>
+    <circle cx="224" cy="180" r="158" fill="#fffdfb"/>
+    <circle cx="224" cy="180" r="138" fill="#e6f0ee"/>
+    <!-- ハンバーグ -->
+    <path d="M106 130Q108 86 168 84Q230 86 230 130Q226 174 168 174Q108 172 106 130Z" fill="#93877a"/><path d="M134 114l22 -12M136 140l58 -32M158 152l44 -24" stroke-width="5"/>
+    <path d="M188 234Q190 190 250 188Q312 190 312 234Q308 278 250 278Q190 276 188 234Z" fill="#93877a"/><path d="M216 218l22 -12M218 244l58 -32M240 256l44 -24" stroke-width="5"/>
+    <!-- フライ返し -->
+    <path d="M430 158L610 70" stroke-width="16"/>
+    <path d="M322 190L404 138L444 184L356 244Z" fill="#fffdfb"/>
+    <path d="M352 196l44 -28M364 214l44 -29" stroke-width="3"/>
+    <!-- ひっくり返す向き -->
+    <path d="M286 122C304 70 372 62 398 104M398 104l-18 -5M398 104l5 -18" stroke="#7e4548"/>
+  </g>
+</svg>

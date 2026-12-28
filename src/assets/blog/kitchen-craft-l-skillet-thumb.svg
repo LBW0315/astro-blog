@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="1280" height="720">
+  <!--
+    記事「一生もののフライパンを求めて。私がキッチンクラフトのLスキレットを選んだ理由」のカード用の絵（自作）
+    ふたをした、大きめのステンレスフライパン（スキレット）。湯気が上がっている。
+    方眼ノートの上に、サイトのライトテーマと同じ色で、図解と同じ手描き風の線で描いています。
+  -->
+  <defs>
+    <filter id="s" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="#f2eee9"/>
+  <path d="M32 0V360M64 0V360M96 0V360M128 0V360M160 0V360M192 0V360M224 0V360M256 0V360M288 0V360M320 0V360M352 0V360M384 0V360M416 0V360M448 0V360M480 0V360M512 0V360M544 0V360M576 0V360M608 0V360M0 20H640M0 52H640M0 84H640M0 116H640M0 148H640M0 180H640M0 212H640M0 244H640M0 276H640M0 308H640M0 340H640" fill="none" stroke="#e3dcd4" stroke-width="1" opacity="0.7"/>
+  <g filter="url(#s)" fill="none" stroke="#5e564f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 312H600" stroke="#c9bfb4" stroke-width="4"/>
+    <g transform="translate(0 26)">
+    <!-- 取っ手 -->
+    <path d="M462 214C496 196 520 190 576 184Q590 184 588 196Q586 206 572 206C526 210 494 224 462 238Z" fill="#5e564f"/>
+    <path d="M112 210H70Q58 210 58 222Q58 234 70 234H112" fill="#5e564f"/>
+    <!-- 本体 -->
+    <path d="M108 196H468V248Q468 280 430 280H146Q108 280 108 248Z" fill="#2a6058" stroke="#2a6058"/>
+    <path d="M132 220V242Q132 258 150 258" stroke="#e6f0ee" stroke-width="4"/>
+    <!-- ふた -->
+    <path d="M108 188Q126 122 288 118Q450 122 468 188Z" fill="#fffdfb"/>
+    <path d="M156 168Q184 142 240 138" stroke="#93877a" stroke-width="3"/>
+    <rect x="94" y="184" width="388" height="16" rx="8" fill="#e6f0ee"/>
+    <path d="M274 118V106H302V118" fill="#fffdfb"/>
+    <rect x="256" y="84" width="64" height="24" rx="11" fill="#5e564f"/>
+    <!-- 湯気 -->
+    <path d="M204 92c-12 -14 12 -24 0 -42M372 92c-12 -14 12 -24 0 -42M412 108c-10 -12 10 -20 0 -36" stroke="#7e4548"/>
+    </g>
+  </g>
+</svg>

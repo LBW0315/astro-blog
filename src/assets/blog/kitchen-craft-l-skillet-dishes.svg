@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="1280" height="720">
+  <!--
+    記事「一生もののフライパンを求めて。私がキッチンクラフトのLスキレットを選んだ理由」の本文用の絵。あとで写真に差し替える予定（自作）
+    これまでに作った料理。左上から、目玉焼き、餃子、カレー、パスタ。
+    方眼ノートの上に、サイトのライトテーマと同じ色で、図解と同じ手描き風の線で描いています。
+  -->
+  <defs>
+    <filter id="s" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="25"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="#f2eee9"/>
+  <path d="M32 0V360M64 0V360M96 0V360M128 0V360M160 0V360M192 0V360M224 0V360M256 0V360M288 0V360M320 0V360M352 0V360M384 0V360M416 0V360M448 0V360M480 0V360M512 0V360M544 0V360M576 0V360M608 0V360M0 20H640M0 52H640M0 84H640M0 116H640M0 148H640M0 180H640M0 212H640M0 244H640M0 276H640M0 308H640M0 340H640" fill="none" stroke="#e3dcd4" stroke-width="1" opacity="0.7"/>
+  <g filter="url(#s)" fill="none" stroke="#5e564f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 目玉焼き -->
+    <ellipse cx="170" cy="96" rx="122" ry="66" fill="#e6f0ee"/>
+    <path d="M96 98Q92 62 134 66Q160 44 192 62Q240 58 242 94Q246 128 200 126Q168 146 140 128Q100 130 96 98Z" fill="#fffdfb"/>
+    <circle cx="168" cy="94" r="24" fill="#dcb667"/>
+    <!-- 餃子 -->
+    <ellipse cx="456" cy="96" rx="126" ry="66" fill="#fffdfb"/>
+    <path d="M408 82Q416 38 456 36Q496 38 504 82Q456 98 408 82Z" fill="#f2eee9"/><path d="M412 76Q456 90 500 76L504 82Q456 98 408 82Z" fill="#93877a" stroke-width="3"/><path d="M434 48l6 10M450 42l3 12M466 42l-3 12M480 49l-6 10" stroke-width="3"/><path d="M352 122Q360 78 400 76Q440 78 448 122Q400 138 352 122Z" fill="#f2eee9"/><path d="M356 116Q400 130 444 116L448 122Q400 138 352 122Z" fill="#93877a" stroke-width="3"/><path d="M378 88l6 10M394 82l3 12M410 82l-3 12M424 89l-6 10" stroke-width="3"/><path d="M458 122Q466 78 506 76Q546 78 554 122Q506 138 458 122Z" fill="#f2eee9"/><path d="M462 116Q506 130 550 116L554 122Q506 138 458 122Z" fill="#93877a" stroke-width="3"/><path d="M484 88l6 10M500 82l3 12M516 82l-3 12M530 89l-6 10" stroke-width="3"/>
+    <!-- カレー -->
+    <ellipse cx="170" cy="266" rx="126" ry="68" fill="#fffdfb"/>
+    <path d="M74 264Q80 218 160 218V312Q82 310 74 264Z" fill="#f2eee9"/>
+    <path d="M160 218Q262 218 268 264Q258 312 160 312Q174 266 160 218Z" fill="#93877a"/>
+    <rect x="190" y="238" width="24" height="20" rx="5" fill="#f6eaea" stroke-width="3.5"/><rect x="220" y="268" width="22" height="20" rx="5" fill="#f6eaea" stroke-width="3.5"/><rect x="184" y="276" width="22" height="19" rx="5" fill="#e6f0ee" stroke-width="3.5"/>
+    <!-- パスタ -->
+    <ellipse cx="456" cy="266" rx="126" ry="68" fill="#fffdfb"/>
+    <path d="M378 276Q376 232 456 228Q536 232 534 276Q520 304 456 304Q392 304 378 276Z" fill="#f0e2c0"/>
+    <path d="M392 270Q420 236 456 266T522 262M396 286Q430 256 462 284T518 282M422 246Q456 238 490 252" stroke-width="3.5"/>
+    <path d="M446 244q-6 -20 12 -24q14 8 2 26Z" fill="#2a6058" stroke="#2a6058"/>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="1280" height="720">
+  <!--
+    記事「一生もののフライパンを求めて。私がキッチンクラフトのLスキレットを選んだ理由」の本文用の絵。あとで写真に差し替える予定（自作）
+    ふたと本体が合わさる部分。ふちにぴったりのるところ。
+    方眼ノートの上に、サイトのライトテーマと同じ色で、図解と同じ手描き風の線で描いています。
+  -->
+  <defs>
+    <filter id="s" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="#f2eee9"/>
+  <path d="M32 0V360M64 0V360M96 0V360M128 0V360M160 0V360M192 0V360M224 0V360M256 0V360M288 0V360M320 0V360M352 0V360M384 0V360M416 0V360M448 0V360M480 0V360M512 0V360M544 0V360M576 0V360M608 0V360M0 20H640M0 52H640M0 84H640M0 116H640M0 148H640M0 180H640M0 212H640M0 244H640M0 276H640M0 308H640M0 340H640" fill="none" stroke="#e3dcd4" stroke-width="1" opacity="0.7"/>
+  <g filter="url(#s)" fill="none" stroke="#5e564f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ふた -->
+    <path d="M70 128Q150 48 320 44Q490 48 570 128Z" fill="#fffdfb"/>
+    <path d="M126 104Q190 72 270 66" stroke="#93877a" stroke-width="3"/>
+    <rect x="280" y="16" width="80" height="28" rx="12" fill="#5e564f"/>
+    <path d="M54 128H586V146H560V162H80V146H54Z" fill="#e6f0ee"/>
+    <!-- のせる向き -->
+    <path d="M200 176v26M200 202l-10 -10M200 202l10 -10M440 176v26M440 202l-10 -10M440 202l10 -10" stroke="#7e4548"/>
+    <!-- 本体 -->
+    <path d="M80 226V318Q82 340 106 340H534Q558 340 560 318V226" fill="#fffdfb"/>
+    <path d="M44 216H596Q604 226 596 234H44Q36 226 44 216Z" fill="#2a6058" stroke="#2a6058"/>
+    <path d="M110 256V300" stroke="#93877a" stroke-width="3"/>
+  </g>
+</svg>

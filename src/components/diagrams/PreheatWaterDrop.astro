@@ -1,0 +1,108 @@
+---
+/*
+  記事「油なしで焼く、鶏もも肉のチキンステーキ」専用の図解
+  予熱の見分け方。落とした水が「蒸発する」か「玉になって転がる」か（手描き風）
+
+  - 説明の文章は HTML に書く。絵の中に文字は入れない
+  - 青磁は「予熱完了」、灰桜は「動き」（蒸気・転がる向き）
+*/
+const fid = 'PreheatWaterDrop';
+---
+
+<figure class="pwd">
+	<div class="pwd__grid">
+		<div class="pwd__panel">
+			<svg viewBox="0 0 240 140" aria-hidden="true">
+				<filter id={fid} x="-5%" y="-5%" width="110%" height="110%">
+					<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="6"></feTurbulence>
+					<feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap>
+				</filter>
+				<g class="pwd__art" filter={`url(#${fid})`}>
+					<path d="M20 62V106Q20 122 36 122H204Q220 122 220 106V62" stroke-width="4"></path>
+					<!-- 広がった水 -->
+					<path class="pwd__water" d="M74 119Q80 109 98 111Q120 105 142 111Q160 109 166 119Z"></path>
+					<!-- 蒸気 -->
+					<path class="pwd__move" d="M94 94c-9 -11 9 -18 0 -31s6 -14 2 -22M120 88c-9 -11 9 -18 0 -31s6 -16 2 -26M146 94c-9 -11 9 -18 0 -31s6 -14 2 -22"></path>
+				</g>
+			</svg>
+			<p class="pwd__sign">ジュッと蒸発する</p>
+			<p class="pwd__result">まだ予熱不足</p>
+		</div>
+		<div class="pwd__panel pwd__panel--ok">
+			<svg viewBox="0 0 240 140" aria-hidden="true">
+				<g class="pwd__art" filter={`url(#${fid})`}>
+					<path d="M20 62V106Q20 122 36 122H204Q220 122 220 106V62" stroke-width="4"></path>
+					<!-- 玉になった水滴 -->
+					<g class="pwd__water">
+						<circle cx="70" cy="108" r="10"></circle>
+						<circle cx="112" cy="104" r="14"></circle>
+						<circle cx="156" cy="109" r="9"></circle>
+					</g>
+					<!-- 転がる向き -->
+					<path class="pwd__move" d="M78 74Q116 54 158 72M158 72l-11 -1M158 72l-6 -9"></path>
+				</g>
+			</svg>
+			<p class="pwd__sign">玉になって、コロコロ転がる</p>
+			<p class="pwd__result">予熱完了</p>
+		</div>
+	</div>
+	<figcaption>少量の水を落としたときの、予熱の見分け方</figcaption>
+</figure>
+
+<style>
+	.pwd__grid {
+		display: grid;
+		gap: var(--sp-3);
+	}
+	.pwd__panel {
+		padding: var(--sp-4);
+		border: 1px solid var(--c-line);
+		border-radius: 12px;
+		background: var(--c-surface-raised);
+		text-align: center;
+	}
+	.pwd__panel--ok {
+		border: 2px solid var(--c-accent);
+	}
+	.pwd svg {
+		display: block;
+		width: 100%;
+		max-width: 15rem;
+		height: auto;
+		margin: 0 auto;
+	}
+	.pwd__art {
+		fill: none;
+		stroke: var(--c-line-strong);
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.pwd__water {
+		fill: var(--c-accent-wash);
+		stroke: var(--c-accent);
+	}
+	.pwd__move {
+		stroke: var(--c-accent2);
+	}
+	.pwd__panel p {
+		margin: 0;
+		line-height: 1.6;
+	}
+	.pwd__panel .pwd__sign {
+		margin-top: var(--sp-3);
+	}
+	.pwd__result {
+		color: var(--c-heading);
+		font-family: var(--font-heading);
+		font-weight: 700;
+	}
+	.pwd__panel--ok .pwd__result {
+		color: var(--c-accent);
+	}
+	@media (min-width: 40rem) {
+		.pwd__grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

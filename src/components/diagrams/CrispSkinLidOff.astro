@@ -1,0 +1,108 @@
+---
+/*
+  記事「油なしで焼く、鶏もも肉のチキンステーキ」専用の図解
+  裏面を焼くときの蓋の違い。蓋をすると蒸気がこもり、外すと逃げる（手描き風）
+
+  - 説明の文章は HTML に書く。絵の中に文字は入れない
+  - 灰桜は「動き」（蒸気）と「皮」、青磁は「皮をパリパリにしたいときに選ぶほう」
+*/
+const fid = 'CrispSkinLidOff';
+---
+
+<figure class="cslo">
+	<div class="cslo__grid">
+		<div class="cslo__panel">
+			<svg viewBox="0 0 240 160" aria-hidden="true">
+				<filter id={fid} x="-5%" y="-5%" width="110%" height="110%">
+					<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="8"></feTurbulence>
+					<feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap>
+				</filter>
+				<g class="cslo__art" filter={`url(#${fid})`}>
+					<!-- 蓋。内側が見えるように、下の線は引かない -->
+					<path d="M20 72Q36 34 120 33Q204 34 220 72"></path>
+					<path d="M108 33V21H132V33"></path>
+					<path d="M20 80V130Q20 146 36 146H204Q220 146 220 130V80" stroke-width="4"></path>
+					<path class="cslo__meat" d="M66 138Q58 114 92 110Q146 102 172 120Q182 130 172 138Z"></path>
+					<path class="cslo__skin" d="M68 121Q76 112 92 110Q146 102 172 120"></path>
+					<!-- 蓋の内側で止まる蒸気 -->
+					<path class="cslo__move" d="M84 98c-8 -9 8 -15 0 -25s3 -10 1 -14M120 94c-8 -9 8 -15 0 -25s3 -14 1 -20M156 98c-8 -9 8 -15 0 -25s3 -10 1 -14"></path>
+				</g>
+			</svg>
+			<p class="cslo__sign">蓋をする</p>
+			<p>蒸気が鍋の中にこもる</p>
+		</div>
+		<div class="cslo__panel cslo__panel--ok">
+			<svg viewBox="0 0 240 160" aria-hidden="true">
+				<g class="cslo__art" filter={`url(#${fid})`}>
+					<path d="M20 80V130Q20 146 36 146H204Q220 146 220 130V80" stroke-width="4"></path>
+					<path class="cslo__meat" d="M66 138Q58 114 92 110Q146 102 172 120Q182 130 172 138Z"></path>
+					<path class="cslo__skin" d="M68 121Q76 112 92 110Q146 102 172 120"></path>
+					<!-- 上へ逃げる蒸気 -->
+					<path class="cslo__move" d="M84 92c-10 -14 10 -24 0 -40s4 -16 2 -24M120 86c-10 -14 10 -24 0 -40s4 -18 2 -28M156 92c-10 -14 10 -24 0 -40s4 -16 2 -24"></path>
+				</g>
+			</svg>
+			<p class="cslo__sign">蓋を外す</p>
+			<p>蒸気が上へ逃げる</p>
+		</div>
+	</div>
+	<figcaption>裏面を焼くときの、蓋の違い。肉に付いた太い線が皮</figcaption>
+</figure>
+
+<style>
+	.cslo__grid {
+		display: grid;
+		gap: var(--sp-3);
+	}
+	.cslo__panel {
+		padding: var(--sp-4);
+		border: 1px solid var(--c-line);
+		border-radius: 12px;
+		background: var(--c-surface-raised);
+		text-align: center;
+	}
+	.cslo__panel--ok {
+		border: 2px solid var(--c-accent);
+	}
+	.cslo svg {
+		display: block;
+		width: 100%;
+		max-width: 15rem;
+		height: auto;
+		margin: 0 auto;
+	}
+	.cslo__art {
+		fill: none;
+		stroke: var(--c-line-strong);
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.cslo__meat {
+		fill: var(--c-surface);
+	}
+	.cslo__skin {
+		stroke: var(--c-accent2);
+		stroke-width: 6;
+	}
+	.cslo__move {
+		stroke: var(--c-accent2);
+	}
+	.cslo__panel p {
+		margin: 0;
+		line-height: 1.6;
+	}
+	.cslo__panel .cslo__sign {
+		margin-top: var(--sp-3);
+		color: var(--c-heading);
+		font-family: var(--font-heading);
+		font-weight: 700;
+	}
+	.cslo__panel--ok .cslo__sign {
+		color: var(--c-accent);
+	}
+	@media (min-width: 40rem) {
+		.cslo__grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,154 @@
+---
+/*
+  記事「油なしで焼く、鶏もも肉のチキンステーキ」専用の図解
+  焼く流れ。予熱 → 皮面 → 裏面（手描き風）
+
+  - 説明の文章は HTML の番号付きリストに書く。絵の中に文字は入れない
+  - 灰桜は「動き」（蒸気・裏返す向き・次へ進む矢印）と「皮」、青磁は「火が入っている」しるし
+  - スマホでは縦、広い画面では横に並ぶ
+*/
+const fid = 'ChickenSteakFlow';
+const steps = [
+	{ kind: 'preheat', title: '予熱', text: '5〜6分。水滴が転がるまで' },
+	{ kind: 'skin', title: '皮面を焼く', text: '5〜6分。蒸気が上がるまで' },
+	{ kind: 'back', title: '裏返して焼く', text: '約3分' },
+];
+---
+
+<figure class="csf">
+	<svg class="csf__defs" width="0" height="0" aria-hidden="true">
+		<filter id={fid} x="-5%" y="-5%" width="110%" height="110%">
+			<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11"></feTurbulence>
+			<feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap>
+		</filter>
+	</svg>
+	<ol class="csf__list">
+		{
+			steps.map((s) => (
+				<li class="csf__step">
+					<svg viewBox="0 0 160 150" aria-hidden="true">
+						<g class="csf__art" filter={`url(#${fid})`}>
+							{/* 蓋と本体（断面） */}
+							<path d="M16 62Q28 36 80 35Q132 36 144 62Z" />
+							<path d="M71 35V26H89V35" />
+							<path d="M18 67V102Q18 114 30 114H130Q142 114 142 102V67" stroke-width="3.5" />
+							{/* 鶏もも肉。太い灰桜の線が皮 */}
+							{s.kind !== 'preheat' && (
+								<path class="csf__meat" d="M42 107Q36 88 60 85Q98 78 116 92Q124 100 116 107Z" />
+							)}
+							{s.kind === 'skin' && <path class="csf__skin" d="M43 107H115" />}
+							{s.kind === 'back' && (
+								<path class="csf__skin" d="M43 93Q50 86 60 85Q98 78 116 92" />
+							)}
+							{s.kind === 'skin' && (
+								<path class="csf__move" d="M124 30c-7 -8 7 -13 0 -24M142 38c-7 -8 7 -13 0 -24" />
+							)}
+							{/* 火 */}
+							<path class="csf__heat" d="M48 126v14M80 126v14M112 126v14" />
+						</g>
+					</svg>
+					<div>
+						<p class="csf__title">{s.title}</p>
+						<p class="csf__text">{s.text}</p>
+						<p class="csf__power">800W</p>
+					</div>
+				</li>
+			))
+		}
+	</ol>
+	<figcaption>焼く流れ。肉に付いた太い線が皮。蓋は、最初から最後まで使う</figcaption>
+</figure>
+
+<style>
+	.csf__defs {
+		position: absolute;
+	}
+	.csf__list {
+		display: grid;
+		gap: var(--sp-5);
+		margin: 0;
+		padding: var(--sp-4);
+		border: 1px solid var(--c-line);
+		border-radius: 12px;
+		background: var(--c-surface-raised);
+		list-style: none;
+	}
+	.csf__step {
+		position: relative;
+		display: grid;
+		grid-template-columns: 8rem 1fr;
+		gap: var(--sp-3);
+		align-items: center;
+		margin: 0;
+	}
+	.csf__step svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	/* 次の工程への矢印 */
+	.csf__step:not(:last-child)::after {
+		content: '↓';
+		position: absolute;
+		bottom: calc(var(--sp-5) * -1);
+		left: 4rem;
+		transform: translateX(-50%);
+		color: var(--c-accent2);
+		font-weight: 700;
+		line-height: var(--sp-5);
+	}
+	.csf__art {
+		fill: none;
+		stroke: var(--c-line-strong);
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.csf__meat {
+		fill: var(--c-surface);
+	}
+	.csf__skin {
+		stroke: var(--c-accent2);
+		stroke-width: 6;
+	}
+	.csf__move {
+		stroke: var(--c-accent2);
+	}
+	.csf__heat {
+		stroke: var(--c-accent);
+		stroke-width: 3.5;
+	}
+	.csf__step p {
+		margin: 0;
+		line-height: 1.6;
+	}
+	.csf__title {
+		color: var(--c-heading);
+		font-family: var(--font-heading);
+		font-weight: 700;
+	}
+	.csf__text {
+		font-size: 0.9375rem;
+	}
+	.csf__power {
+		color: var(--c-accent);
+		font-weight: 700;
+	}
+	@media (min-width: 44rem) {
+		.csf__list {
+			grid-template-columns: repeat(3, 1fr);
+		}
+		.csf__step {
+			grid-template-columns: 1fr;
+			align-content: start;
+			text-align: center;
+		}
+		.csf__step:not(:last-child)::after {
+			content: '→';
+			top: 4rem;
+			bottom: auto;
+			left: calc(100% + var(--sp-5) / 2);
+			line-height: 1;
+		}
+	}
+</style>

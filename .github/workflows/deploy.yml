@@ -31,8 +31,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # 前回までに取得した Web フォントを使い回す（Google Fonts との通信エラーでビルドが止まるのを減らす）。
+      # npm ci が node_modules を消すので、必ずその後に復元する
+      - name: Restore font cache
+        id: font-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: node_modules/.astro/fonts
+          key: astro-fonts-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: astro-fonts-
+
       - name: Build
         run: npm run build
+
+      # ビルドが失敗しても、取得できた分は保存する（再実行のときに続きから取得できる）
+      - name: Save font cache
+        if: always() && steps.font-cache.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: node_modules/.astro/fonts
+          key: ${{ steps.font-cache.outputs.cache-primary-key }}
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
